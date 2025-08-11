@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bôma — Restaurant</title>
+
+    <script>
+        // configure Tailwind CDN before le chargement
+        tailwind = window.tailwind || {};
+        tailwind.config = {
+        darkMode: 'class', // on bascule par ajout/suppression de la classe 'dark'
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome (ICÔNES) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Styles perso (facultatif) -->
+    <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body class="bg-white text-gray-900 transition-colors duration-300 min-h-screen">
+
+  <!-- HEADER -->
+  <header class="container mx-auto flex items-center justify-between p-4">
+    <div class="flex items-center gap-3">
+      <div class="text-2xl font-extrabold">Bôma</div>
+      <div class="text-sm text-gray-500 hidden sm:block">Cuisine camerounaise — Tradition & partage</div>
+    </div>
+
+    <nav class="hidden md:flex gap-6 items-center">
+      <a href="#about" data-lang="nav_about" class="hover:text-red-600">À propos</a>
+      <a href="#menu" data-lang="nav_menu" class="hover:text-red-600">Menu</a>
+      <a href="#gallery" data-lang="nav_gallery" class="hover:text-red-600">Galerie</a>
+      <a href="#contact" data-lang="nav_contact" class="hover:text-red-600">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <!-- Boutons de langue -->
+      <button id="btn-fr" class="px-3 py-1 border rounded" aria-label="Français">FR</button>
+      <button id="btn-en" class="px-3 py-1 border rounded" aria-label="English">EN</button>
+
+      <!-- Toggle thème -->
+      <button id="theme-toggle" class="p-2 rounded border" aria-label="Basculer thème">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO (image de fond) -->
+  <section id="hero" class="relative h-[70vh] md:h-[80vh] flex items-center">
+    <!-- Remplace l'image hero1.jpg plus tard -->
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/images/hero/hero1.jpg');"></div>
+    <div class="absolute inset-0 bg-black/40"></div>
+
+    <div class="container relative z-10 mx-auto text-center text-white px-4">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4" data-lang="hero_title">Bienvenue chez Bôma</h1>
+      <p class="mb-6 text-lg md:text-xl" data-lang="hero_subtitle">Savourez l'authenticité camerounaise</p>
+      <a href="#menu" class="inline-block bg-red-600 px-6 py-3 rounded text-white" data-lang="hero_cta">Voir le menu</a>
+    </div>
+  </section>
+
+  <!-- À PROPOS (exemple minimal) -->
+  <section id="about" class="container mx-auto py-12 px-4">
+    <div class="md:flex md:items-center md:gap-8">
+      <div class="md:w-1/2">
+        <img src="assets/images/menu/sample-dish.jpg" alt="Plat Bôma" class="rounded shadow-md w-full object-cover h-64 md:h-80">
+      </div>
+      <div class="md:w-1/2 mt-6 md:mt-0">
+        <h2 class="text-2xl font-semibold mb-3" data-lang="about_title">À propos de Bôma</h2>
+        <p data-lang="about_text">Bôma est un lieu de partage où les saveurs du Cameroun se rencontrent.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIE -->
+  <section id="gallery" class="container mx-auto py-12 px-4">
+    <h3 class="text-xl font-semibold mb-4" data-lang="gallery_title">Galerie</h3>
+    <div id="carousel" class="relative">
+      <div class="h-56 md:h-96 bg-gray-200 rounded flex items-center justify-center">
+        <span class="text-gray-500">Carrousel (à venir)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact" class="bg-gray-50 py-8 mt-12">
+    <div class="container mx-auto px-4 text-center">
+      <p class="mb-2" data-lang="contact_info">Adresse: Yaoundé — Téléphone: +237 6XX XXX XXX</p>
+      <p class="text-sm text-gray-500">© <span id="year"></span> Bôma</p>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // afficher automatiquement l'année
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/lang.js"></script>
+  <script src="assets/js/carousel.js"></script>
+    
+</body>
+</html>
