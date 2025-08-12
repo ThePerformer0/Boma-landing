@@ -57,7 +57,9 @@ Le site peut être déployé gratuitement sur Versel
 
 # 📸 Aperçu
 
-![Bôma](https://boma-landing.vercel.app/)
+![Bôma hero](assets/images/hero/hero-image.jpg)
+
+Aperçu en ligne : [boma-landing.vercel.app](https://boma-landing.vercel.app/)
 
 ---
 
