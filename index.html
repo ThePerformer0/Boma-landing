@@ -1,106 +1,420 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bôma — Restaurant</title>
-
-    <script>
-        // configure Tailwind CDN before le chargement
-        tailwind = window.tailwind || {};
-        tailwind.config = {
-        darkMode: 'class', // on bascule par ajout/suppression de la classe 'dark'
-        };
-    </script>
+    <title>Bôma - Restaurant Camerounais Authentique</title>
+    <meta name="description" content="Découvrez l'authenticité de la cuisine camerounaise chez Bôma. Saveurs traditionnelles et ambiance chaleureuse vous attendent.">
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Font Awesome (ICÔNES) -->
+    
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Styles perso (facultatif) -->
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
-
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Playfair Display', 'serif'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'cameroon-green': '#007A3D',
+                        'cameroon-red': '#CE1126',
+                        'cameroon-yellow': '#FCDD09',
+                        'warm-brown': '#8B4513',
+                        'earth-orange': '#CD853F',
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body class="bg-white text-gray-900 transition-colors duration-300 min-h-screen">
 
-  <!-- HEADER -->
-  <header class="container mx-auto flex items-center justify-between p-4">
-    <div class="flex items-center gap-3">
-      <div class="text-2xl font-extrabold">Bôma</div>
-      <div class="text-sm text-gray-500 hidden sm:block">Cuisine camerounaise — Tradition & partage</div>
-    </div>
-
-    <nav class="hidden md:flex gap-6 items-center">
-      <a href="#about" data-lang="nav_about" class="hover:text-red-600">À propos</a>
-      <a href="#menu" data-lang="nav_menu" class="hover:text-red-600">Menu</a>
-      <a href="#gallery" data-lang="nav_gallery" class="hover:text-red-600">Galerie</a>
-      <a href="#contact" data-lang="nav_contact" class="hover:text-red-600">Contact</a>
+<body class="font-sans bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-all duration-300">
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm z-50 border-b border-gray-200 dark:border-gray-700 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-serif font-bold text-cameroon-green dark:text-cameroon-yellow">
+                        Bôma
+                    </h1>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.home">Accueil</a>
+                    <a href="#about" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.about">À propos</a>
+                    <a href="#menu" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.menu">Menu</a>
+                    <a href="#gallery" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.gallery">Galerie</a>
+                    <a href="#contact" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.contact">Contact</a>
+                </div>
+                
+                <!-- Language & Theme Controls -->
+                <div class="flex items-center space-x-4">
+                    <!-- Language Switcher -->
+                    <div class="flex items-center space-x-2">
+                        <button id="lang-fr" class="lang-btn px-3 py-1 rounded-md text-sm font-medium bg-cameroon-green text-white">
+                            <i class="fas fa-flag mr-1"></i> FR
+                        </button>
+                        <button id="lang-en" class="lang-btn px-3 py-1 rounded-md text-sm font-medium bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
+                            <i class="fas fa-flag mr-1"></i> EN
+                        </button>
+                    </div>
+                    
+                    <!-- Theme Switcher -->
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors duration-200">
+                        <i class="fas fa-sun dark:hidden"></i>
+                        <i class="fas fa-moon hidden dark:block"></i>
+                    </button>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-200">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-4">
+                    <a href="#home" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.home">Accueil</a>
+                    <a href="#about" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.about">À propos</a>
+                    <a href="#menu" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.menu">Menu</a>
+                    <a href="#gallery" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.gallery">Galerie</a>
+                    <a href="#contact" class="nav-link hover:text-cameroon-green dark:hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.contact">Contact</a>
+                </div>
+            </div>
+        </div>
     </nav>
 
-    <div class="flex items-center gap-3">
-      <!-- Boutons de langue -->
-      <button id="btn-fr" class="px-3 py-1 border rounded" aria-label="Français">FR</button>
-      <button id="btn-en" class="px-3 py-1 border rounded" aria-label="English">EN</button>
-
-      <!-- Toggle thème -->
-      <button id="theme-toggle" class="p-2 rounded border" aria-label="Basculer thème">
-        <i class="fa-solid fa-moon"></i>
-      </button>
-    </div>
-  </header>
-
-  <!-- HERO (image de fond) -->
-  <section id="hero" class="relative h-[70vh] md:h-[80vh] flex items-center">
-    <!-- Remplace l'image hero1.jpg plus tard -->
-    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('assets/images/hero/hero1.jpg');"></div>
-    <div class="absolute inset-0 bg-black/40"></div>
-
-    <div class="container relative z-10 mx-auto text-center text-white px-4">
-      <h1 class="text-4xl md:text-6xl font-bold mb-4" data-lang="hero_title">Bienvenue chez Bôma</h1>
-      <p class="mb-6 text-lg md:text-xl" data-lang="hero_subtitle">Savourez l'authenticité camerounaise</p>
-      <a href="#menu" class="inline-block bg-red-600 px-6 py-3 rounded text-white" data-lang="hero_cta">Voir le menu</a>
-    </div>
-  </section>
-
-  <!-- À PROPOS (exemple minimal) -->
-  <section id="about" class="container mx-auto py-12 px-4">
-    <div class="md:flex md:items-center md:gap-8">
-      <div class="md:w-1/2">
-        <img src="assets/images/menu/sample-dish.jpg" alt="Plat Bôma" class="rounded shadow-md w-full object-cover h-64 md:h-80">
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-cameroon-green to-warm-brown">
+      <!-- Background Image -->
+      <img src="assets/images/hero/hero1.jpg" alt="Bôma Restaurant" class="absolute inset-0 w-full h-full object-cover object-center opacity-70 z-0">
+      <div class="absolute inset-0 bg-black/40 z-10"></div>
+      
+      <!-- Hero Content -->
+      <div class="relative z-20 text-center text-white px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6 leading-tight">
+          <span data-key="hero.welcome">Bienvenue chez</span><br>
+          <span class="text-cameroon-yellow">Bôma</span>
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 leading-relaxed opacity-90" data-key="hero.subtitle">
+          L'authenticité de la cuisine camerounaise dans chaque bouchée
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <a href="#menu" class="btn-primary px-8 py-4 bg-cameroon-yellow text-gray-900 font-semibold rounded-lg hover:bg-yellow-400 transition-all duration-300 transform hover:scale-105">
+            <i class="fas fa-utensils mr-2"></i>
+            <span data-key="hero.menu_btn">Découvrir le Menu</span>
+          </a>
+          <a href="#contact" class="btn-secondary px-8 py-4 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-gray-900 transition-all duration-300">
+            <i class="fas fa-phone mr-2"></i>
+            <span data-key="hero.reservation_btn">Réserver</span>
+          </a>
+        </div>
       </div>
-      <div class="md:w-1/2 mt-6 md:mt-0">
-        <h2 class="text-2xl font-semibold mb-3" data-lang="about_title">À propos de Bôma</h2>
-        <p data-lang="about_text">Bôma est un lieu de partage où les saveurs du Cameroun se rencontrent.</p>
+      
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce z-20">
+        <i class="fas fa-chevron-down text-white text-2xl"></i>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- GALERIE -->
-  <section id="gallery" class="container mx-auto py-12 px-4">
-    <h3 class="text-xl font-semibold mb-4" data-lang="gallery_title">Galerie</h3>
-    <div id="carousel" class="relative">
-      <div class="h-56 md:h-96 bg-gray-200 rounded flex items-center justify-center">
-        <span class="text-gray-500">Carrousel (à venir)</span>
-      </div>
-    </div>
-  </section>
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <div class="relative bg-gradient-to-br from-earth-orange to-warm-brown h-96 rounded-2xl shadow-2xl overflow-hidden">
+                      <img src="assets/images/hero/hero2.jpg" alt="Notre restaurant" class="absolute inset-0 w-full h-full object-cover object-center opacity-90 rounded-2xl">
+                    </div>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6 text-cameroon-green dark:text-cameroon-yellow" data-key="about.title">
+                        Notre Histoire
+                    </h2>
+                    <p class="text-lg mb-6 leading-relaxed text-gray-700 dark:text-gray-300" data-key="about.description1">
+                        Depuis plus de 15 ans, Bôma vous invite à découvrir les saveurs authentiques du Cameroun. Notre passion pour la cuisine traditionnelle nous guide dans la préparation de chaque plat.
+                    </p>
+                    <p class="text-lg mb-8 leading-relaxed text-gray-700 dark:text-gray-300" data-key="about.description2">
+                        Nous utilisons des ingrédients frais et des recettes transmises de génération en génération pour vous offrir une expérience culinaire inoubliable.
+                    </p>
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-cameroon-green dark:bg-cameroon-yellow rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-utensils text-white dark:text-gray-900 text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-lg" data-key="about.feature1">Authentique</h3>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-cameroon-green dark:bg-cameroon-yellow rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-leaf text-white dark:text-gray-900 text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-lg" data-key="about.feature2">Frais</h3>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-cameroon-green dark:bg-cameroon-yellow rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-heart text-white dark:text-gray-900 text-xl"></i>
+                            </div>
+                            <h3 class="font-semibold text-lg" data-key="about.feature3">Passion</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <!-- CONTACT / FOOTER -->
-  <footer id="contact" class="bg-gray-50 py-8 mt-12">
-    <div class="container mx-auto px-4 text-center">
-      <p class="mb-2" data-lang="contact_info">Adresse: Yaoundé — Téléphone: +237 6XX XXX XXX</p>
-      <p class="text-sm text-gray-500">© <span id="year"></span> Bôma</p>
-    </div>
-  </footer>
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6 text-cameroon-green dark:text-cameroon-yellow" data-key="menu.title">
+                    Nos Spécialités
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" data-key="menu.subtitle">
+                    Découvrez nos plats traditionnels préparés avec amour et savoir-faire
+                </p>
+            </div>
+            
+            <!-- Menu Categories -->
+            <div class="flex flex-wrap justify-center mb-12 gap-4">
+                <button class="menu-category-btn active px-6 py-3 rounded-full font-semibold transition-all duration-300" data-category="all" data-key="menu.all">
+                    Tous les plats
+                </button>
+                <button class="menu-category-btn px-6 py-3 rounded-full font-semibold transition-all duration-300" data-category="main" data-key="menu.main">
+                    Plats principaux
+                </button>
+                <button class="menu-category-btn px-6 py-3 rounded-full font-semibold transition-all duration-300" data-category="appetizer" data-key="menu.appetizers">
+                    Entrées
+                </button>
+                <button class="menu-category-btn px-6 py-3 rounded-full font-semibold transition-all duration-300" data-category="dessert" data-key="menu.desserts">
+                    Desserts
+                </button>
+            </div>
+            
+            <!-- Menu Items Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu items will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
 
-  <!-- SCRIPTS -->
-  <script>
-    // afficher automatiquement l'année
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/lang.js"></script>
-  <script src="assets/js/carousel.js"></script>
-    
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-50 dark:bg-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold mb-6 text-cameroon-green dark:text-cameroon-yellow" data-key="gallery.title">
+                    Galerie
+                </h2>
+                <p class="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto" data-key="gallery.subtitle">
+                    Plongez dans l'ambiance chaleureuse de notre restaurant
+                </p>
+            </div>
+            
+            <!-- Image Carousel -->
+            <div class="relative max-w-6xl mx-auto">
+                <div id="carousel-container" class="overflow-hidden rounded-2xl shadow-2xl">
+                    <div id="carousel-track" class="flex transition-transform duration-500 ease-in-out">
+                        <!-- Carousel images will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Carousel Controls -->
+                <button id="carousel-prev" class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg transition-all duration-200">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button id="carousel-next" class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 p-3 rounded-full shadow-lg transition-all duration-200">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <!-- Carousel Indicators -->
+                <div id="carousel-indicators" class="flex justify-center mt-6 space-x-2">
+                    <!-- Indicators will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <!-- Contact Info -->
+                <div>
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold mb-8 text-cameroon-green dark:text-cameroon-yellow" data-key="contact.title">
+                        Contactez-nous
+                    </h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-cameroon-green dark:bg-cameroon-yellow rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-white dark:text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-2" data-key="contact.address_title">Adresse</h3>
+                                <p class="text-gray-600 dark:text-gray-400" data-key="contact.address">
+                                    123 Avenue de l'Indépendance<br>
+                                    Yaoundé, Cameroun
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-cameroon-green dark:bg-cameroon-yellow rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-white dark:text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-2" data-key="contact.phone_title">Téléphone</h3>
+                                <p class="text-gray-600 dark:text-gray-400">+237 123 456 789</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-cameroon-green dark:bg-cameroon-yellow rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-white dark:text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-2" data-key="contact.email_title">Email</h3>
+                                <p class="text-gray-600 dark:text-gray-400">contact@boma-restaurant.cm</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-cameroon-green dark:bg-cameroon-yellow rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-white dark:text-gray-900"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-lg mb-2" data-key="contact.hours_title">Horaires</h3>
+                                <div class="text-gray-600 dark:text-gray-400">
+                                    <p data-key="contact.hours_mon_fri">Lun - Ven: 11h00 - 22h00</p>
+                                    <p data-key="contact.hours_weekend">Sam - Dim: 10h00 - 23h00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="mt-12">
+                        <h3 class="font-semibold text-lg mb-4" data-key="contact.follow_us">Suivez-nous</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-gray-200 dark:bg-gray-700 hover:bg-cameroon-green dark:hover:bg-cameroon-yellow rounded-lg flex items-center justify-center transition-all duration-300 hover:text-white dark:hover:text-gray-900">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-200 dark:bg-gray-700 hover:bg-cameroon-green dark:hover:bg-cameroon-yellow rounded-lg flex items-center justify-center transition-all duration-300 hover:text-white dark:hover:text-gray-900">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-200 dark:bg-gray-700 hover:bg-cameroon-green dark:hover:bg-cameroon-yellow rounded-lg flex items-center justify-center transition-all duration-300 hover:text-white dark:hover:text-gray-900">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div>
+                    <div class="bg-gray-50 dark:bg-gray-800 p-8 rounded-2xl">
+                        <h3 class="text-2xl font-serif font-bold mb-6" data-key="contact.form_title">Envoyez-nous un message</h3>
+                        
+                        <form id="contact-form" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="name" class="block text-sm font-semibold mb-2" data-key="contact.form_name">Nom</label>
+                                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-cameroon-green dark:focus:ring-cameroon-yellow">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-sm font-semibold mb-2" data-key="contact.form_email">Email</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-cameroon-green dark:focus:ring-cameroon-yellow">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label for="subject" class="block text-sm font-semibold mb-2" data-key="contact.form_subject">Sujet</label>
+                                <input type="text" id="subject" name="subject" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-cameroon-green dark:focus:ring-cameroon-yellow">
+                            </div>
+                            
+                            <div>
+                                <label for="message" class="block text-sm font-semibold mb-2" data-key="contact.form_message">Message</label>
+                                <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-cameroon-green dark:focus:ring-cameroon-yellow resize-none"></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-cameroon-green hover:bg-green-700 dark:bg-cameroon-yellow dark:hover:bg-yellow-400 dark:text-gray-900 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-105">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                <span data-key="contact.form_send">Envoyer le message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-3xl font-serif font-bold text-cameroon-yellow mb-4">Bôma</h3>
+                    <p class="text-gray-400 mb-6" data-key="footer.description">
+                        L'authenticité de la cuisine camerounaise dans un cadre chaleureux et convivial.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-cameroon-yellow transition-colors duration-200">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-cameroon-yellow transition-colors duration-200">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-cameroon-yellow transition-colors duration-200">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4" data-key="footer.quick_links">Liens rapides</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.home">Accueil</a></li>
+                        <li><a href="#about" class="hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.about">À propos</a></li>
+                        <li><a href="#menu" class="hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.menu">Menu</a></li>
+                        <li><a href="#contact" class="hover:text-cameroon-yellow transition-colors duration-200" data-key="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-lg mb-4" data-key="footer.contact_info">Informations de contact</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p><i class="fas fa-map-marker-alt mr-2 text-cameroon-yellow"></i> 123 Avenue de l'Indépendance, Yaoundé</p>
+                        <p><i class="fas fa-phone mr-2 text-cameroon-yellow"></i> +237 123 456 789</p>
+                        <p><i class="fas fa-envelope mr-2 text-cameroon-yellow"></i> contact@boma-restaurant.cm</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 Bôma Restaurant. <span data-key="footer.rights">Tous droits réservés.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/lang.js"></script>
+    <script src="assets/js/carousel.js"></script>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>
